@@ -6,7 +6,16 @@ st.title("📅 Consulta de Horario")
 
 @st.cache_data
 def cargar():
-    return pd.read_excel("Horarios_Estudiantes.xlsx")
+    # Leer todas las semanas y combinar
+    dfs = []
+    for sem in [1, 2, 3]:
+        try:
+            df = pd.read_excel("Horarios_Estudiantes.xlsx", sheet_name=f"Semana_{sem}")
+            df["SEMANA"] = sem
+            dfs.append(df)
+        except:
+            pass
+    return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
 df = cargar()
 
